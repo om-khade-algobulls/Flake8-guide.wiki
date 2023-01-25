@@ -1,78 +1,85 @@
-# Flake8 Guide
+# Flake8 Integration
 
- Flake8 docs 
-https://flake8.pycqa.org/en/3.1.1/user/options.html
+We are using Flake8 to detect errors and inconsistencies in our code. Flake8 is a powerful tool for enforcing best practices and maintaining code quality.
 
-https://flake8.pycqa.org/en/3.1.1/user/options.html#cmdoption-flake8--hang-closing 
+> `flake8 .` to run flake8 on all files
 
-# to ignore specific set of errors
-https://flake8.pycqa.org/en/3.1.1/user/options.html#cmdoption-flake8--enab
+## Resources
 
-Git hook can be installed to execute flake8 before or during commit 
-https://flake8.pycqa.org/en/3.1.1/user/options.html#cmdoption-flake8--install-hook
+- The official Flake8 documentation can be found at <https://flake8.pycqa.org/en/3.1.1/index.html>
 
+## Flake8 Error Codes
 
-Flake 8 Error code Terms
-E***/W***: pycodestyle errors and warnings
-F***: PyFlakes codes (see below)
-C9**: McCabe complexity plugin mccabe  [flake8]
-# it's not a bug if we aren't using all of hacking, ignore:
-# W503: line break before binary operator,
-# F541: f-string is missing placeholders
-# E126: continuation line over-indented for hanging indent  > further discussion needed
-# E266: too many leading '#' for block comment  > used to mark important sections
-# E722: do not use bare except  > further discussion needed
-# F401: 'variable' imported but unused  > 304 warnings
-# F403: 'from .v1.views import *' used; unable to detect undefined names  > 97 warnings
-## F405: Name may be undefined, or defined from star imports: module
-# F841: variable is assigned to but never used
-# W503 line break before binary operator  > to fix W504 line break after binary operator
+Flake8 uses the following error codes to indicate specific issues in the code:
 
+- **`E***`**: pycodestyle errors
+- **`W***`**`: pycodestyle warnings
+- **`F***`**: PyFlakes codes
+- **`C9**`**: McCabe complexity plugin (mccabe)
+- **`N8**`**: Naming Conventions plugin (pep8-naming)
 
+## Configuration
 
+The Flake8 configuration file is located at the root of the project and it is named `.flake8`. The current configuration file includes the following options:
+
+<pre>
 ignore = F541, E126, E266, E722, F401 ,F403, F405, F841, W503, E, W
-
 exclude= migrations
 count=True
 hang_closing =True
-
 max-line-length = 300
+</pre>
+
+- `ignore`: This option tells Flake8 to ignore specific error codes.
+
+- `exclude = migrations`: This option tells Flake8 to exclude the migrations folder from its analysis.
+
+- `count=True`: This option tells Flake8 to print the total number of errors.
+
+- `hang_closing =True`: This will prefer that you hang the closing bracket rather than match the indentation.
+
+- `max-line-length = 300`: This option sets a maximum line length of 300 characters we get warning if line length is more than 300.
+
+### Currently we are ignoring following codes
+
+- W503: line break before binary operator
+
+- F541: f-string is missing placeholders
+
+- E126: continuation line over-indented for hanging indent  > further discussion needed
+
+- E266: too many leading '#' for block comment
+
+- E722: do not use bare except  > further discussion needed
+
+- F401: 'variable' imported but unused  > 304 warnings in our project
+
+- F403: unable to detect undefined names 'from .v1.views import *' used;  > 97 warnings in our project
+
+- F405: Name may be undefined, or defined from star imports: module
+
+- F841: variable is assigned to but never used
+
+- W503 line break before binary operator  > Ignored to fix W504 line break after binary operator
+
+We are also ignoring all `E***` and `W***` which are pycodestyle errors and warnings till we improve the existing code to fix all the warnings and errors related to pycodestyle.</br>
+
+To see these errors and warnings run `flake8 .` after removing **E** and **W** from ignore in `.flake8` file in root folder.
+
+All the required fixes to fix this errors are compleated branch ### and are to be mearged with relase bit by bit with our day to day pull requests.</br>
 
 
+## [Git Hooks](https://flake8.pycqa.org/en/3.1.1/user/using-hooks.html#using-version-control-hooks)
 
+We can also set up git hooks to automatically run Flake8 on our code before committing. This helps to ensure that all code changes are checked for errors before they are added to the project.
 
-## noqa: CODE - ignore warning in specific line
-## flake8: noqa  - add start of file to ignore entire file
+## Additional Information
 
-#ignore migrations
+- To ignore specific lines, you can add `# noqa: CODE` at the end of the line or `# noqa: CODE1, CODE2` to ignore multiple code
+- here code refers to error codes for example `E126`
+- To ignore entire file, you add `# flake8: noqa` at the top of the .py file
+- To find detailed information about a specific error code, visit <https://www.flake8rules.com/rules/{CODE}.html>
+  
+## Conclusion
 
-#line to long E01
-#imported but not used - F401
-#f841 assigned never used
-
-# 403 star, thats why 405 cant tell from variable is imported
-
-# E127: continuation line over-indented for visual indent
-
-
-## Ignored
-
-# 236 errors for F541 in entire code base
-# F541 f-string is missing placeholders - ex f'AlgoBulls: Error running cronjob #3' use if f-string not needed
-
-# W504 line break after binary operator
-# W503 line break before binary operator,
-# ignored W503 to pass W504
-
-# E722 do not use bare 'except'
-
-# E266 too many leading '#' for block comment > used to mark important ex- ## AWS Settings
-
-# https://www.flake8rules.com/rules/{CODE}.html  >> to find detail information about error code
-asd
-N8**: Naming Conventions plugin pep8-naming
-
-# flake8: noqa - ignore entire file , add at top
-noqa : E309   - ignore specific line
-
-
+By integrating Flake8 into our project and following best practices, we can ensure that our code is of high quality and free of errors. This makes it easier to maintain and improve our code over time.
