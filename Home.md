@@ -70,7 +70,7 @@ We are ignoring all `E***` and `W***` which are pycodestyle errors and warnings 
 
 To see these errors and warnings run `flake8 .` after removing **E** and **W** from ignore in `.flake8` file in root folder.
 
-All the required fixes to fix this errors are compleated branch ### and are to be mearged with relase bit by bit with our day to day pull requests.</br>
+All the required fixes to fix this errors are compleated branch [tools-to-find-error](https://github.com/algobulls/algobulls_backend_web/tree/tools-to-find-errors) and are to be merged with release with our daily pull requests.</br>
 
 ## Git Hooks
 We can also set up git hooks to automatically run Flake8 on our code before committing. This helps to ensure that all code changes are checked for errors before they are added to the project.
