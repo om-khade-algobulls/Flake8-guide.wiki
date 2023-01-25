@@ -2,7 +2,9 @@
 
 We are using Flake8 to detect errors and inconsistencies in our code. Flake8 is a powerful tool for enforcing best practices and maintaining code quality.
 
-> `flake8 .` to run flake8 on all files
+## Running flake8
+
+To run Flake8 on all files in the current directory, use the command `flake8 .`. This will check all Python files in the current directory and its subdirectories for errors and warnings, according to the rules specified in the `.flake8` configuration file.
 
 ## Resources
 
@@ -62,16 +64,18 @@ max-line-length = 300
 
 - W503 line break before binary operator  > Ignored to fix W504 line break after binary operator
 
-We are also ignoring all `E***` and `W***` which are pycodestyle errors and warnings till we improve the existing code to fix all the warnings and errors related to pycodestyle.</br>
+## Future Improvenment
+
+We are ignoring all `E***` and `W***` which are pycodestyle errors and warnings till we improve the existing code to fix all the warnings and errors related to pycodestyle.</br>
 
 To see these errors and warnings run `flake8 .` after removing **E** and **W** from ignore in `.flake8` file in root folder.
 
 All the required fixes to fix this errors are compleated branch ### and are to be mearged with relase bit by bit with our day to day pull requests.</br>
 
-
-## [Git Hooks](https://flake8.pycqa.org/en/3.1.1/user/using-hooks.html#using-version-control-hooks)
-
+## Git Hooks
 We can also set up git hooks to automatically run Flake8 on our code before committing. This helps to ensure that all code changes are checked for errors before they are added to the project.
+
+More information on this at <https://flake8.pycqa.org/en/3.1.1/user/using-hooks.html#using-version-control-hooks>
 
 ## Additional Information
 
