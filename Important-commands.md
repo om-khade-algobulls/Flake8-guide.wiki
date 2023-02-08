@@ -1,1 +1,1 @@
-redis-cli flushall    - clear cache
+`redis-cli flushall `   - clear cache
